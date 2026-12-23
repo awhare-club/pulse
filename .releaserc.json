@@ -14,7 +14,10 @@
     [
       "@semantic-release/github",
       {
-        "assets": [{ "path": "dist/pulse.exe", "label": "pulse.exe" }],
+        "assets": [
+          { "path": "dist/pulse.exe", "label": "pulse.exe" },
+          { "path": "dist/pulse.exe.sig", "label": "pulse.exe.sig" }
+        ],
         "successComment": false,
         "failComment": false,
         "releasedLabels": false

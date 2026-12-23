@@ -3,14 +3,34 @@
 use std::time::Instant;
 
 use crate::console::{self, Step};
+use crate::update::{self, Outcome};
 use crate::{device, speed, throughput, verdict};
 
 pub fn run() {
+    update::clean_up();
     console::begin(version());
+    if let Some(code) = update_first() {
+        std::process::exit(code);
+    }
     if let Err(message) = test() {
         console::failed(&message);
     }
     console::wait_for_key();
+}
+
+/// Some(exit code) when a newer pulse was installed and has already run in this console.
+fn update_first() -> Option<i32> {
+    let step = Step::start("Update");
+    match update::check(env!("CARGO_PKG_VERSION"), |share| step.progress(share, "downloading")) {
+        Outcome::Current(version) => step.done(&format!("{version} is the newest")),
+        Outcome::Skipped(reason) => step.done(&format!("skipped, {reason}")),
+        Outcome::Installed(version) => {
+            step.done(&format!("{version} installed, restarting"));
+            console::clear();
+            return Some(update::restart());
+        }
+    }
+    None
 }
 
 fn test() -> Result<(), String> {

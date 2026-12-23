@@ -5,6 +5,7 @@ mod console;
 mod device;
 mod speed;
 mod throughput;
+mod update;
 mod verdict;
 
 fn main() {

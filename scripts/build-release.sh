@@ -13,4 +13,16 @@ cargo build --release
 
 mkdir -p dist
 cp target/release/pulse.exe dist/pulse.exe
-echo "built dist/pulse.exe ${version}"
+
+# Signs the exe with the release key (Ed25519). Installed copies of pulse only
+# update to an exe whose signature matches the public key built into them, so a
+# release without a signature must never go out.
+: "${PULSE_SIGNING_KEY:?PULSE_SIGNING_KEY is not set; refusing to publish an unsigned pulse.exe}"
+key="$(mktemp)"
+trap 'rm -f "$key"' EXIT
+printf '%s\n' "$PULSE_SIGNING_KEY" > "$key"
+openssl pkeyutl -sign -inkey "$key" -rawin -in dist/pulse.exe -out dist/pulse.exe.sig
+openssl pkey -in "$key" -pubout -out dist/public.pem
+openssl pkeyutl -verify -pubin -inkey dist/public.pem -rawin -in dist/pulse.exe -sigfile dist/pulse.exe.sig
+rm -f dist/public.pem
+echo "built and signed dist/pulse.exe ${version}"

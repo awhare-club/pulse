@@ -49,6 +49,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          PULSE_SIGNING_KEY: ${{ secrets.PULSE_SIGNING_KEY }}
         run: >
           npx --yes
           -p semantic-release@26.0.1

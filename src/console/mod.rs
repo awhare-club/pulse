@@ -26,6 +26,14 @@ pub fn begin(version: &str) {
     let _ = out.flush();
 }
 
+/// Before the updated pulse takes over the window.
+pub fn clear() {
+    let mut out = stdout();
+    let _ =
+        queue!(out, crossterm::terminal::Clear(crossterm::terminal::ClearType::All), crossterm::cursor::MoveTo(0, 0));
+    let _ = out.flush();
+}
+
 pub fn report(report: &crate::verdict::Report) {
     let mut out = stdout();
     let _ = report::write(&mut out, report);
