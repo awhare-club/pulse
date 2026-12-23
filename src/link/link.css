@@ -1,0 +1,65 @@
+.link-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.link-meta {
+  color: var(--text-2);
+}
+
+.link-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.link-dot.is-on {
+  background: var(--accent);
+}
+
+.link-setup {
+  display: grid;
+  gap: 20px;
+  width: min(480px, 100%);
+  padding: 28px;
+}
+
+.link-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.link-lead {
+  margin: -12px 0 0;
+  color: var(--text-2);
+}
+
+.link-row {
+  display: flex;
+  gap: 8px;
+}
+
+.link-path {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 34px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  user-select: text;
+}
+
+.link-path.is-missing {
+  color: var(--text-3);
+  direction: ltr;
+}

@@ -1,0 +1,186 @@
+.test {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100%;
+}
+
+.test-main {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 24px;
+}
+
+.test-center {
+  display: grid;
+  place-items: center;
+  min-height: 480px;
+}
+
+.test-card {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.test-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.test-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.test-empty {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* plan */
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.plan-group {
+  display: grid;
+  gap: 8px;
+}
+
+.plan-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.plan-value {
+  color: var(--text);
+}
+
+.plan-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.plan-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.plan-option {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.plan-presets .plan-option {
+  border-color: transparent;
+}
+
+.plan-option:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.plan-option[aria-checked="true"] {
+  border-color: var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+}
+
+.plan-option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.plan input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.plan-footer {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.plan-total {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* live meter */
+
+.meter {
+  display: grid;
+  gap: 12px;
+}
+
+.meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.meter-value {
+  color: var(--accent);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.meter-value.is-waiting {
+  color: var(--text-2);
+  font-size: 20px;
+}
+
+.meter-unit {
+  margin-left: 8px;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.meter-step {
+  color: var(--text-2);
+}
+
+.meter-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--raised);
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--text);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
