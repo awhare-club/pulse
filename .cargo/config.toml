@@ -1,0 +1,3 @@
+[alias]
+# Off-screen previews of every screen in target/screens; GPU renders must not run in parallel.
+screens = "test screens -- --ignored --test-threads=1"
