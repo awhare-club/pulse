@@ -1,7 +1,10 @@
 name: build
 
+# Checks for pull requests and branches other than main; main is checked and
+# released by release.yml, so it is not built twice.
 on:
   push:
+    branches-ignore: [main]
   pull_request:
   workflow_dispatch:
 

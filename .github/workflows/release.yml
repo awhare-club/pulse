@@ -27,12 +27,20 @@ jobs:
           fetch-depth: 0 # the version comes from the tags and commits
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
 
       - uses: Swatinem/rust-cache@v2
 
       - uses: actions/setup-node@v4
         with:
           node-version: 26
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
 
       - name: Tests
         run: cargo test
