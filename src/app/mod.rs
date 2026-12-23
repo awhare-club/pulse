@@ -1,40 +1,43 @@
-//! The window: opening it, the header, and the per-frame wiring of the domains.
+//! One run, top to bottom: open the card, the speed test, the throughput test, the verdict, wait for a key.
 
-#[cfg(test)]
-mod flows;
-mod header;
-mod paths;
-mod pulse;
-#[cfg(test)]
-mod screens;
+use std::time::Instant;
 
-pub use paths::data_dir;
+use crate::console::{self, Step};
+use crate::{device, speed, throughput, verdict};
 
-use pulse::Pulse;
-
-/// "awhare pulse 0.3.1" for a release; local builds (0.0.0) show no number.
-fn title() -> String {
-    match env!("CARGO_PKG_VERSION") {
-        "0.0.0" => "awhare pulse".into(),
-        version => format!("awhare pulse {version}"),
+pub fn run() {
+    console::begin(version());
+    if let Err(message) = test() {
+        console::failed(&message);
     }
+    console::wait_for_key();
 }
 
-pub fn run() -> eframe::Result {
-    let mut viewport = egui::ViewportBuilder::default()
-        .with_title(title())
-        .with_inner_size([1040.0, 720.0])
-        .with_min_inner_size([760.0, 560.0]);
-    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../../assets/icon.png")) {
-        viewport = viewport.with_icon(icon);
+fn test() -> Result<(), String> {
+    let started = Instant::now();
+
+    let step = Step::start("DMA card");
+    let card = device::Card::open().inspect_err(|_| step.fail())?;
+    step.done(&console::numbers::ram(card.ram_bytes()));
+
+    let step = Step::start("Speed test");
+    let speed = speed::run(&card, |share| step.progress(share, "")).inspect_err(|_| step.fail())?;
+    step.done(&console::numbers::seconds(speed.seconds));
+
+    let step = Step::start("Throughput test");
+    let throughput = throughput::run(&card, |share, pages| step.progress(share, &console::numbers::pages(pages)))
+        .inspect_err(|_| step.fail())?;
+    step.done(&console::numbers::seconds(throughput.seconds));
+
+    let report = verdict::Report::new(speed, throughput, started.elapsed());
+    console::report(&report);
+    Ok(())
+}
+
+/// Release builds carry the tag's version; development builds say nothing.
+fn version() -> &'static str {
+    match env!("CARGO_PKG_VERSION") {
+        "0.0.0" => "",
+        version => version,
     }
-    let options = eframe::NativeOptions { viewport, ..Default::default() };
-    eframe::run_native(
-        "awhare pulse",
-        options,
-        Box::new(|cc| {
-            crate::ui::theme::apply(&cc.egui_ctx);
-            Ok(Box::new(Pulse::new()))
-        }),
-    )
 }

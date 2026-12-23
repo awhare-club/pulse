@@ -4,7 +4,6 @@ One folder per capability. Each `spec.md` states what pulse does, as requirement
 
 | capability | what it covers |
 | --- | --- |
-| `link` | finding MemProcFS, opening and closing the DMA device |
-| `benchmark` | the read test: plan, addresses, timing, live progress, stop |
-| `results` | the numbers shown after a run, copy and export |
-| `history` | past runs kept on this PC and the change against the last one |
+| `device` | finding MemProcFS, opening the FPGA card, the target's readable RAM |
+| `test` | the speed test, the throughput test, grades and the verdict |
+| `console` | what is printed, and waiting for a key |

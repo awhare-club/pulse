@@ -1,15 +1,12 @@
-// No console window in release builds.
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-
-//! awhare pulse: how fast the second PC reads the gaming PC's memory over the DMA card.
+//! awhare pulse: a quick read test of the DMA card, in the console.
 
 mod app;
-mod benchmark;
-mod history;
-mod link;
-mod results;
-mod ui;
+mod console;
+mod device;
+mod speed;
+mod throughput;
+mod verdict;
 
-fn main() -> eframe::Result {
-    app::run()
+fn main() {
+    app::run();
 }

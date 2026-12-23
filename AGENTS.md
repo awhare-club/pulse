@@ -1,31 +1,30 @@
 # awhare pulse
 
-Measures how fast the second PC reads the gaming PC's memory over the DMA card. Read only: pulse never writes to the target. One native exe (Rust, eframe/egui), no installer, no web view.
+A quick read test of the DMA card for the second PC, in the console. Read only: pulse never writes to the target. One exe (Rust, crossterm), no installer, no window, no settings.
 
-- `src/` — the app, one folder per domain
+- `src/` — the program, one folder per domain
 - `.spec/` — behavioural source of truth
 
 | domain | owns |
 | --- | --- |
-| `app` | the window, the header, wiring the domains each frame, data folder, screen previews and flow tests |
-| `link` | finding MemProcFS, opening the device on a thread, readable RAM, the connect card and header badge |
-| `benchmark` | plans and presets, random RAM addresses, timed reads on a worker thread, the plan panel, live meter and Test tab |
-| `results` | number formats, change vs last run, chart, table, copy, CSV/JSON export |
-| `history` | `runs.json` (25 newest), the History tab |
-| `ui` | the forum palette, Segoe UI theme, buttons, cards, tiles, the off-screen preview renderer |
+| `app` | one run from top to bottom |
+| `device` | MemProcFS beside the exe, opening the FPGA card, readable RAM |
+| `speed` | random 4 KiB reads for 5 seconds, latency |
+| `throughput` | 150,000 pages in large blocks, MB/s |
+| `verdict` | GOOD / OK / BAD lines and PASS / FAIL |
+| `console` | header, step lines with progress, the results, the key prompt, forum colours |
 
 ## Constitution (inviolable)
 
 1. Pulse never writes to the target's memory. Every read is physical RAM from the target's own memory map.
 2. Observable behaviour is `.spec/<capability>/spec.md`. Code implements the spec.
-3. New behaviour: specify → plan → implement → archive (`.spec/changes/<id>/`, then `.spec/archive/YYYY-MM-DD-<id>/`).
-4. Domain-first folders. A screen lives in the domain whose data it shows (`*_view.rs`). No `utils`, `common`, `helpers` or `misc`.
+3. Keep it small: one screen, no settings, no saved files. A feature that needs a menu does not belong here.
+4. Domain-first folders. No `utils`, `common`, `helpers` or `misc`.
 5. A folder holds files or folders, not both; `src/` holds only `main.rs` and domains. Domains use `mod.rs`.
 6. Small files with one job. Split a file before it passes about 150 lines.
-7. Slow work (opening the device, the test) runs on its own thread and talks to the window over a channel; the UI thread never blocks on the device.
-8. The look is the awhare forum theme in `src/ui/palette.rs`: dark only, Segoe UI, wisteria used sparingly, no green.
-9. MemProcFS DLLs (`vmm.dll`, `leechcore.dll`, `FTD3XX.dll`) are loaded at runtime and never committed.
-10. Windows only.
+7. The look is the awhare forum's colours in `src/console/palette.rs`: dark, wisteria used sparingly, no green.
+8. MemProcFS DLLs (`vmm.dll`, `leechcore.dll`, `FTD3XX.dll`) are loaded at runtime and never committed.
+9. Windows only.
 
 ## Commits and releases
 
@@ -34,9 +33,9 @@ Commit messages follow Conventional Commits (`feat:`, `fix:`, `perf:`, `refactor
 ## Run
 
 ```
-cargo run                  # the app
-cargo build --release      # target/release/pulse.exe, the whole app
-cargo test                 # unit tests and click-through flow tests
-cargo screens              # renders every screen to target/screens/*.png without opening a window
+cargo run                  # the test (needs the DMA card and MemProcFS next to the exe)
+cargo build --release      # target/release/pulse.exe
+cargo test                 # unit tests
+cargo preview              # a finished run with made-up numbers in target/preview.ansi, no card needed
 cargo clippy --all-targets -- -D warnings
 ```
