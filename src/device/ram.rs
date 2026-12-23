@@ -1,7 +1,5 @@
 //! The target's readable physical RAM, from MemProcFS's memory map.
 
-use memprocfs::Vmm;
-
 /// The first MiB holds legacy BIOS and device areas; pulse never reads there.
 const LOW_MEMORY: u64 = 0x10_0000;
 
@@ -11,9 +9,8 @@ pub struct RamRange {
     pub len: u64,
 }
 
-pub fn readable(vmm: &Vmm<'_>) -> Result<Vec<RamRange>, String> {
-    let map = vmm.map_memory().map_err(|e| format!("Could not read the target's memory map: {e}"))?;
-    let ranges = above_low_memory(map.iter().map(|entry| (entry.pa, entry.cb)));
+pub fn readable(map: Vec<(u64, u64)>) -> Result<Vec<RamRange>, String> {
+    let ranges = above_low_memory(map.into_iter());
     if ranges.is_empty() {
         return Err("The target reported no readable RAM.".into());
     }

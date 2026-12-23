@@ -3,6 +3,7 @@
 mod card;
 mod library;
 mod ram;
+mod vmm;
 
 pub use card::Card;
 pub use ram::RamRange;
