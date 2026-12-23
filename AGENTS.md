@@ -27,6 +27,10 @@ Measures how fast the second PC reads the gaming PC's memory over the DMA card. 
 9. MemProcFS DLLs (`vmm.dll`, `leechcore.dll`, `FTD3XX.dll`) are loaded at runtime and never committed.
 10. Windows only.
 
+## Commits and releases
+
+Commit messages follow Conventional Commits (`feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `test:`, `ci:`, `chore:`; `!` or a `BREAKING CHANGE:` footer for breaking changes). Every push to `main` runs `.github/workflows/release.yml`: semantic-release reads the commits since the last tag, and a `feat` (minor) or `fix`/`perf` (patch) builds `pulse.exe` with that version (`scripts/build-release.sh`), tags `vX.Y.Z` and publishes a GitHub release with notes and the exe. Other types release nothing. Never bump the version by hand; `Cargo.toml` keeps `0.0.0` and the tag is the truth.
+
 ## Run
 
 ```

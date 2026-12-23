@@ -1,4 +1,5 @@
 /target
+/dist
 
 # MemProcFS is loaded at runtime, never committed
 *.dll
