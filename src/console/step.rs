@@ -1,4 +1,4 @@
-//! One line per step, redrawn in place while it runs: a progress bar, then a tick and a detail.
+//! One line per step, redrawn in place while it runs: a progress bar, then a check mark and a detail.
 
 use std::io::{Write, stdout};
 
@@ -73,7 +73,7 @@ pub fn done(out: &mut impl Write, label: &str, detail: &str) -> std::io::Result<
     queue!(
         out,
         Print("  "),
-        PrintStyledContent("✓".with(ACCENT)),
+        PrintStyledContent("√".with(ACCENT)),
         Print(" "),
         PrintStyledContent(pad(label).with(TEXT)),
         PrintStyledContent(detail.with(TEXT_2))
@@ -84,7 +84,7 @@ pub fn failed(out: &mut impl Write, label: &str) -> std::io::Result<()> {
     queue!(
         out,
         Print("  "),
-        PrintStyledContent("×".with(DANGER)),
+        PrintStyledContent("x".with(DANGER)),
         Print(" "),
         PrintStyledContent(pad(label).with(TEXT))
     )
